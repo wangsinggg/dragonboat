@@ -338,7 +338,7 @@ func (l *entryLog) commitTo(index uint64) {
 		return
 	}
 	if index > l.lastIndex() {
-		plog.Panicf("invalid commitTo index %d, lastIndex() %d",
+		plog.Errorf("invalid commitTo index %d, lastIndex() %d",
 			index, l.lastIndex())
 	}
 	if index < l.committed {
